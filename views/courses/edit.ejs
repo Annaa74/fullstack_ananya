@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Course | Auth App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f5f7;
+      color: #1f2937;
+    }
+    .header {
+      background: #ffffff;
+      padding: 16px 32px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    .username {
+      color: #111827;
+      font-weight: 500;
+      margin-right: 8px;
+    }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      padding: 36px;
+    }
+    .card h1 {
+      margin: 0 0 24px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      box-sizing: border-box;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    .form-group input[readonly] {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #ffffff;
+      background: #3b82f6;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #2563eb;
+    }
+    .btn-secondary {
+      background: #6b7280;
+    }
+    .btn-secondary:hover {
+      background: #4b5563;
+    }
+    .error {
+      color: #dc2626;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Edit Course</h1>
+    <div class="nav-links">
+      <% if (typeof username !== 'undefined' && username) { %>
+        <span class="username">Welcome, <%= username %></span>
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+      <a href="/courses">All Courses</a>
+    </div>
+  </div>
+  <div class="page">
+    <div class="card">
+      <h1>Edit Course</h1>
+      <form action="/courses/<%= course._id %>?_method=PUT" method="POST">
+        <div class="form-group">
+          <label for="courseName">Course Name * (Cannot be changed)</label>
+          <input type="text" id="courseName" name="courseName" value="<%= course.courseName %>" readonly>
+        </div>
+        <div class="form-group">
+          <label for="price">Price *</label>
+          <input type="number" id="price" name="price" value="<%= course.price %>" required>
+        </div>
+        <div class="form-group">
+          <label for="image">Image URL *</label>
+          <input type="text" id="image" name="image" value="<%= course.image %>" required>
+        </div>
+        <div class="form-group">
+          <label for="duration">Duration *</label>
+          <input type="text" id="duration" name="duration" value="<%= course.duration %>" required>
+        </div>
+        <div class="form-group">
+          <label for="courseStartDate">Course Start Date *</label>
+          <input type="date" id="courseStartDate" name="courseStartDate" value="<%= new Date(course.courseStartDate).toISOString().split('T')[0] %>" required>
+        </div>
+        <button type="submit" class="btn">Update Course</button>
+        <a href="/courses/<%= course._id %>" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

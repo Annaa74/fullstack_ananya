@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | Auth App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7f8fb;
+      color: #111827;
+    }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+      padding: 36px;
+    }
+    .card h1 {
+      margin: 0 0 10px;
+      font-size: 1.9rem;
+    }
+    .card p {
+      margin: 0 0 24px;
+      color: #6b7280;
+    }
+    .details {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .details div {
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      background: #f9fafb;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>Payment</h1>
+      <p>This page is a placeholder for the payment workflow. It follows the same white classic theme.</p>
+      <div class="details">
+        <div>
+          <strong>Plan:</strong> Standard Membership
+        </div>
+        <div>
+          <strong>Price:</strong> $9.99 / month
+        </div>
+        <div>
+          <strong>Status:</strong> Ready to process payment
+        </div>
+      </div>
+      <a class="button" href="/">Back to home</a>
+    </section>
+  </main>
+</body>
+</html>
